@@ -1,91 +1,88 @@
+
 package com.ammu.expensetracker.controller;
 
 import com.ammu.expensetracker.dto.ExpenseSummary;
 import com.ammu.expensetracker.entity.Expense;
 import com.ammu.expensetracker.service.ExpenseService;
 
-import org.springframework.beans.factory.annotation.Autowired;
-
+import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.security.Principal;
 import java.util.List;
 
 @CrossOrigin(origins = "*")
 @RestController
-
 @RequestMapping("/expenses")
-
 public class ExpenseController {
 
-    @Autowired
-    private ExpenseService expenseService;
+    private final ExpenseService expenseService;
 
-    /* ADD EXPENSE */
+    public ExpenseController(ExpenseService expenseService) {
+        this.expenseService = expenseService;
+    }
 
+    // ADD EXPENSE
     @PostMapping
     public Expense addExpense(
-            @RequestBody Expense expense
-    ) {
+            @RequestBody Expense expense,
+            Principal principal) {
 
-        return expenseService.addExpense(expense);
+        return expenseService.addExpense(
+                expense, principal.getName());
     }
 
-    /* GET USER EXPENSES */
+    // GET OWN EXPENSES
+    @GetMapping("/user")
+    public List<Expense> getUserExpenses(Principal principal) {
 
-    @GetMapping
-    public List<Expense> getAllExpenses() {
-
-        return expenseService.getAllExpenses();
+        return expenseService.getExpensesByUsername(
+                principal.getName());
     }
 
-    /* ADMIN GET ALL EXPENSES */
-
-    @GetMapping("/admin/expenses")
+    // ADMIN - ALL EXPENSES
+    @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping("/admin")
     public List<Expense> getAdminExpenses() {
-
         return expenseService.getAllExpenses();
     }
 
-    /* DELETE EXPENSE */
-
+    // DELETE OWN EXPENSE
     @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteExpense(
-            @PathVariable Long id
-    ) {
+            @PathVariable Long id,
+            Principal principal) {
 
-        expenseService.deleteExpense(id);
+        expenseService.deleteExpense(id, principal.getName());
     }
 
-    /* UPDATE EXPENSE */
-
+    // UPDATE OWN EXPENSE
     @PutMapping("/{id}")
     public Expense updateExpense(
             @PathVariable Long id,
-            @RequestBody Expense expense
-    ) {
+            @RequestBody Expense expense,
+            Principal principal) {
 
         return expenseService.updateExpense(
-                id,
-                expense
-        );
+                id, expense, principal.getName());
     }
 
-    /* CATEGORY FILTER */
-
+    // CATEGORY FILTER
     @GetMapping("/category/{category}")
     public List<Expense> getByCategory(
-            @PathVariable String category
-    ) {
+            @PathVariable String category,
+            Principal principal) {
 
-        return expenseService
-                .getExpensesByCategory(category);
+        return expenseService.getExpensesByCategory(
+                category, principal.getName());
     }
 
-    /* SUMMARY */
-
+    // SUMMARY
     @GetMapping("/summary")
-    public ExpenseSummary getSummary() {
+    public ExpenseSummary getSummary(Principal principal) {
 
-        return expenseService.getSummary();
+        return expenseService.getSummary(principal.getName());
     }
 }

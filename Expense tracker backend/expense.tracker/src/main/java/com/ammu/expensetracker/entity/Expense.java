@@ -20,18 +20,25 @@ public class Expense {
 
     private LocalDate date;
 
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
+
     public Expense() {
     }
 
     public Expense(Long id, String title, Double amount,
-                   String category, String type, LocalDate date) {
+                   String category, String type, LocalDate date, User user) {
         this.id = id;
         this.title = title;
         this.amount = amount;
         this.category = category;
         this.type = type;
         this.date = date;
+        this.user = user;
     }
+
+    // getters & setters
 
     public Long getId() {
         return id;
@@ -79,5 +86,13 @@ public class Expense {
 
     public void setDate(LocalDate date) {
         this.date = date;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 }
