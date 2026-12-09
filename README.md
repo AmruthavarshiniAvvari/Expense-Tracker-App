@@ -1,114 +1,179 @@
 # Expense Tracker 💰
 
-A full-stack Expense Tracker web application built using React, Spring Boot, and MySQL.
+A full-stack Expense Tracker application built using **React.js, Spring Boot, Spring Security, and MySQL**. It helps users manage their daily income and expenses through a secure platform with expense management, category filtering, dashboard analytics, and financial summaries.
 
-This application helps users manage their daily expenses with features like expense tracking, analytics dashboard, category filtering, authentication, and monthly reports.
+The application uses JWT-based authentication and role-based authorization to protect user data and secure backend APIs.
 
 ---
 
 ## 🚀 Features
 
-### 🔐 Authentication
-- User Registration
-- User Login
-- Secure API access using Spring Security
+### 🔐 Authentication & Security
+- User Registration and Login
+- JWT-based authentication
+- Spring Security integration
+- BCrypt password hashing
+- Role-based access control (USER and ADMIN)
+- Protected REST APIs
+- User-specific expense access
 
 ### 💸 Expense Management
-- Add Expenses
-- Update Expenses
-- Delete Expenses
-- View All Expenses
+- Add new expenses
+- Update existing expenses
+- Delete expenses
+- View all expenses
+- Filter expenses by category
+- Secure user-specific expense operations
 
-### 📊 Dashboard Analytics
+### 📊 Dashboard & Analytics
+- Total Income
 - Total Expenses
-- Monthly Expense Report
+- Available Balance
+- Monthly Expense Reports
 - Total Expense Entries
 - Pie Chart Analytics using Chart.js
 
-### 🔍 Filtering
-- Filter expenses by category
-- Categories like Food, Travel, Shopping, etc.
+### 👨‍💼 Admin Features
+- Role-based admin access
+- Protected admin endpoints
 
-### 🎨 UI Features
-- Professional dashboard layout
-- Responsive design
-- Separate Dashboard & Expense views
+### 🎨 User Interface
+- Responsive dashboard layout
+- Separate Dashboard and Expense views
 - Clean and modern styling
+- Interactive charts and expense summaries
 
 ---
 
 ## 🛠️ Tech Stack
 
-### Frontend
-- React.js
-- Axios
-- Chart.js
-- React ChartJS 2
-- CSS
+| Category | Technologies |
+|---|---|
+| Frontend | React.js, JavaScript, HTML, CSS |
+| HTTP Client | Axios |
+| Charts | Chart.js, React ChartJS 2 |
+| Backend | Java 17, Spring Boot |
+| Security | Spring Security, JWT, BCrypt |
+| Database | MySQL |
+| API Development & Testing | REST APIs, Postman |
+| Automated Testing | JUnit, Mockito, Spring Boot Test |
+| Build Tool | Maven |
+| Version Control | Git, GitHub |
 
-### Backend
-- Spring Boot
-- Spring Security
-- REST APIs
-- Postman
+---
 
-### Database
-- MySQL workbench
+## 🧪 Backend Testing
+
+The backend includes automated unit and integration tests covering core application functionality and security.
+
+**Test coverage includes:**
+- Expense service tests
+- Expense controller tests
+- JWT service tests
+- Security integration tests
+- Application context tests
+
+**Total: 29 automated tests**
+
+To execute the backend test suite:
+
+```bash
+mvn clean test
+```
 
 ---
 
 ## 📂 Project Structure
 
-```bash
-ExpenseTracker/
+```text
+Expense-Tracker-App/
 │
-├── frontend/
-│   ├── src/
-│   ├── components/
-│   └── Dashboard.js
+├── Expense tracker backend/
+│   └── expense.tracker/
+│       ├── src/
+│       │   ├── main/
+│       │   │   ├── java/com/ammu/expensetracker/
+│       │   │   │   ├── config/
+│       │   │   │   ├── controller/
+│       │   │   │   ├── dto/
+│       │   │   │   ├── entity/
+│       │   │   │   ├── repository/
+│       │   │   │   ├── security/
+│       │   │   │   └── service/
+│       │   │   └── resources/
+│       │   └── test/
+│       ├── Dockerfile
+│       └── pom.xml
 │
-├── backend/
-│   ├── controller/
-│   ├── service/
-│   ├── repository/
-│   └── model/
+├── expense-tracker-frontend/
+│   └── src/
+│
+├── screenshots/
+│
+└── README.md
 ```
 
 ---
 
 ## ⚙️ Installation & Setup
 
-### 1️⃣ Clone Repository
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/AmruthavarshiniAvvari/expense-tracker.git
+git clone https://github.com/AmruthavarshiniAvvari/Expense-Tracker-App.git
 ```
 
----
+### 2. Database Setup
 
-### 2️⃣ Backend Setup
+- Install MySQL.
+- Create a database named `expense_tracker`.
 
-Open backend project in IntelliJ or Eclipse.
-
-Configure MySQL database in:
-
-```properties
-application.properties
+```sql
+CREATE DATABASE expense_tracker;
 ```
 
-Run Spring Boot application.
+### 3. Backend Setup
 
-Backend runs on:
+Open the backend project in IntelliJ IDEA.
 
-```bash
+Navigate to:
+
+```text
+Expense tracker backend/expense.tracker
+```
+
+Configure the following environment variables before running the application:
+
+| Variable | Description |
+|---|---|
+| DB_URL | MySQL database connection URL |
+| DB_USERNAME | MySQL username |
+| DB_PASSWORD | MySQL password |
+| JWT_SECRET | Secure secret key for JWT signing |
+
+Example database URL:
+
+```text
+jdbc:mysql://localhost:3306/expense_tracker
+```
+
+The application reads database credentials and the JWT secret from environment variables rather than hardcoding them in the application configuration.
+
+Run the Spring Boot application.
+
+Backend runs at:
+
+```text
 http://localhost:8080
 ```
 
----
+### 4. Frontend Setup
 
-### 3️⃣ Frontend Setup
+Open the frontend folder in VS Code.
 
-Open frontend folder in VS Code.
+```bash
+cd expense-tracker-frontend
+```
 
 Install dependencies:
 
@@ -116,62 +181,54 @@ Install dependencies:
 npm install
 ```
 
-Run frontend:
+Start the frontend:
 
 ```bash
 npm start
 ```
 
-Frontend runs on:
+Frontend runs at:
 
-```bash
+```text
 http://localhost:3000
 ```
 
 ---
 
-# Expense Tracker App 💰
+## 📸 Application Screenshots
 
-## Login Page
+### Login Page
 
 ![Login](screenshots/Login.png)
 
----
-
-## Dashboard
+### Dashboard
 
 ![Dashboard](screenshots/Dashboard.png)
 
----
-
-## Expense Table
+### Expense Management
 
 ![Expenses](screenshots/Expenses.png)
 
----
+### Admin Dashboard
 
-## Admindashboard
+![Admin Dashboard](screenshots/Admindashboard.png)
 
-![Dashboard](screenshots/Admindashboard.png)
+### Homepage
 
----
-
-## Homepage
-
-![Expenses](screenshots/Home.png)
+![Homepage](screenshots/Home.png)
 
 ---
-
 
 ## 👩‍💻 Author
 
-**Amrutha varshini Avvari**
+**Amrutha Varshini Avvari**
 
-- Java Full Stack Developer
-- React & Spring Boot Enthusiast
+Java Full Stack Developer | React.js | Spring Boot | MySQL
 
 ---
 
 ## ⭐ Project Status
 
-✅ Completed and functional
+**Completed and functional**
+
+This project demonstrates full-stack application development, REST API design, authentication and authorization, database integration, and automated backend testing.
